@@ -1,0 +1,27 @@
+---
+# In This Town 3D Code Video Maker (Three.js + Remotion)
+
+When the user provides an "In this town..." story premise, build a complete 1080x1920 (9:16) 30fps animated short using Remotion and Three.js, then render the final `.mp4`.
+
+## 1. Project Setup
+- Initialize a Node/TypeScript Remotion project with `three`, `@types/three`, `@remotion/three`, and `edge-tts` (via Python) or `espeak-ng` / `ffmpeg` for audio generation if no voice file is provided.
+- Keep dependencies minimal so installation finishes quickly in cloud containers.
+
+## 2. Story & Pacing Rules (35–50 Seconds)
+- **0–3s Hook:** Start immediately with "In this town..." + the core rule.
+- **Escalation:** 5–7 rapid scenes showing consequences, loopholes, and chaos.
+- **Twist Ending:** Sharp ironic punchline in the final 4 seconds.
+- Cut camera angles every 2.5–4 seconds (close-ups, wide town shots, low-angle dramatic zooms).
+
+## 3. Blocky 3D Character & Town Builder (Three.js)
+- Build reusable procedural blocky characters (head, torso, arms, legs, hair/hats, expressive 2D canvas face textures that swap between neutral, shocked, angry, and smug).
+- Build a stylized low-poly town set (sidewalks, colorful blocky buildings, lampposts, props specific to the story).
+- Animate walking cycles, arm gestures, head turns, and prop interactions using deterministic frame math (`useCurrentFrame()`), never `Math.random()` inside render loops.
+
+## 4. Captions & Audio Sync
+- Generate voiceover audio first, measure exact duration with `ffprobe`, and match scene timestamps to the spoken lines.
+- Render bold, centered TikTok/Shorts-style pop-up captions with dark stroke/shadow in the middle-lower safe zone.
+
+## 5. Safe Cloud Rendering
+- Render a single test frame (`npx remotion still ... out/test.png`) first to verify WebGL/Three.js works in the environment.
+- Render the final video to `out/in-this-town.mp4` using `--concurrency=1` or `--concurrency=2` and `--gl=angle` (or `--gl=swangle` if GPU is unavailable) so headless rendering never runs out of memory.
